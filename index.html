@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>給慧珊的一封信</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+            background-color: #fff5f5; 
+            color: #4a4a4a; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            padding: 30px 20px; 
+            overflow-x: hidden;
+        }
+
+        /* 舒適加寬文字方塊：無任何干擾 */
+        .container { 
+            background-color: white;
+            padding: 40px 25px; 
+            border-radius: 20px; 
+            box-shadow: 0 4px 15px rgba(219, 144, 144, 0.2); 
+            text-align: center; 
+            max-width: 500px; 
+            width: 100%; 
+        }
+
+        h2 { color: #d16161; margin-bottom: 25px; font-size: 1.4rem; }
+        .content { line-height: 1.8; font-size: 1.05rem; text-align: left; white-space: pre-line; margin-bottom: 20px; color: #5a5a5a; }
+        
+        /* 穩定按鈕區：原地無衝突點擊，手機 100% 順暢 */
+        .btn-group { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin-top: 30px; 
+            gap: 25px;
+            min-height: 80px;
+        }
+        .vertical-btn-group { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+        
+        button { 
+            border: none; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease;
+            -webkit-tap-highlight-color: transparent; 
+        }
+        .primary-btn { background-color: #ff7675; color: white; font-weight: bold; box-shadow: 0 4px 10px rgba(255, 118, 117, 0.4); padding: 14px 28px; font-size: 1.05rem; }
+        .secondary-btn { background-color: #dfe6e9; color: #636e72; padding: 14px 28px; font-size: 1.05rem; }
+        .final-btn { width: 100%; padding: 15px; font-size: 1.1rem; font-weight: bold; color: white; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        .btn-go { background-color: #ff7675; }
+        .btn-sexy { background-color: #fdcb6e; color: #2d3436; }
+        .hidden { display: none; }
+        .heart { font-size: 3rem; color: #ff7675; margin-bottom: 15px; animation: pulse 1.5s infinite; }
+        .final-text { font-size: 2rem; font-weight: bold; color: #ff7675; margin: 30px 0; letter-spacing: 2px; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <!-- 第一頁：請求和好 -->
+    <div id="page1" class="container">
+        <div class="heart">❤️</div>
+        <div class="content" style="margin-bottom: 25px; font-weight: 500;">親愛的慧珊：
+
+我知道我很笨，常常不太會說話，所以特地做了一個網頁，想把心裡的話好好跟妳說。
+
+經過這段時間的溝通，我知道未來的日子裡，我們可能還是會有磨合、會有爭吵、會有不合的時候。
+
+但我不想放開妳的手。
+如果妳也願意的話，我們和好，好嗎？</div>
+        <div class="btn-group">
+            <button id="acceptBtn1" class="primary-btn" onclick="goToPage2()">和好</button>
+            <button id="rejectBtn1" class="secondary-btn">不原諒</button>
+        </div>
+    </div>
+
+    <!-- 第二頁：真心話告白頁 -->
+    <div id="page2" class="container hidden">
+        <div class="content">我最近看到一段話覺得蠻有道理的，他是這麼說的：每個人對於另一半都有很多標準，可能希望要有錢、要高、要帥、要好看等等，但當你遇到對的那個人的時候，這些標準都不重要了，那個人可以讓你放棄所有的標準
+
+其實我喜歡胸部大的女生，但當你陪在我身邊的時候，我覺得這件事其實這也沒那麼重要
+
+我希望可以有豐富的性生活，但是如果是你的話，我願意從0開始跟你慢慢嘗試
+
+我的標準，因為是你，所以變得不重要了
+
+雖然我覺得後續還是有可能為了同樣的事情吵架，但至少現在我希望可以跟你和好，我們再嘗試一下。</div>
+        
+        <div class="btn-group">
+            <button id="acceptBtn2" class="primary-btn" onclick="goToPage3()">知道了，我們和好吧</button>
+            <button id="rejectBtn2" class="secondary-btn">色狼走開不要靠近我</button>
+        </div>
+    </div>
+
+    <!-- 第三頁：正式邀約頁面 -->
+    <div id="page3" class="container hidden">
+        <div class="heart">✨🥰✨</div>
+        <h2>美麗的小姐，你願意跟我出門吃飯嗎？</h2>
+        
+        <div class="vertical-btn-group">
+            <button class="final-btn btn-go" onclick="goToPage4('hug')">A. [肚子餓了，趕快出發]</button>
+            <button class="final-btn btn-sexy" onclick="goToPage4('sex')">B. [我想先吃你雞雞]</button>
+        </div>
+    </div>
+
+    <!-- 第四頁：最終大結局畫面 -->
+    <div id="page4" class="container hidden">
+        <div id="finalHeart" class="heart">🔥❤️🔥</div>
+        <div id="finalMessage" class="final-text"></div>
+    </div>
+
+    <script>
+        const rejectBtn1 = document.getElementById('rejectBtn1');
+        const acceptBtn1 = document.getElementById('acceptBtn1');
+        const rejectBtn2 = document.getElementById('rejectBtn2');
+        const acceptBtn2 = document.getElementById('acceptBtn2');
+
+        let scaleP1 = { reject: 1.0, accept: 1.0 };
+        let scaleP2 = { reject: 1.0, accept: 1.0 };
+
+        // --- 第一頁「不同意」按鈕觸發事件 ---
+        rejectBtn1.addEventListener('touchstart', function(e) { e.preventDefault(); handleReject1(); });
+        rejectBtn1.addEventListener('click', handleReject1);
+
+        function handleReject1() {
+            scaleP1.reject = Math.max(0, scaleP1.reject - 0.25);
+            scaleP1.accept = Math.min(2.5, scaleP1.accept + 0.3);
+            
+            rejectBtn1.style.transform = `scale(${scaleP1.reject})`;
+            rejectBtn1.style.opacity = scaleP1.reject;
+            acceptBtn1.style.transform = `scale(${scaleP1.accept})`;
+            
+            if (scaleP1.reject <= 0) {
+                rejectBtn1.style.pointerEvents = 'none';
+            }
+        }
+
+        // --- 第二頁「色狼走開」按鈕觸發事件 ---
+        rejectBtn2.addEventListener('touchstart', function(e) { e.preventDefault(); handleReject2(); });
+        rejectBtn2.addEventListener('click', handleReject2);
+
+        function handleReject2() {
+            scaleP2.reject = Math.max(0, scaleP2.reject - 0.25);
+            scaleP2.accept = Math.min(2.5, scaleP2.accept + 0.3);
+            
+            rejectBtn2.style.transform = `scale(${scaleP2.reject})`;
+            rejectBtn2.style.opacity = scaleP2.reject;
+            acceptBtn2.style.transform = `scale(${scaleP2.accept})`;
+            
+            if (scaleP2.reject <= 0) {
+                rejectBtn2.style.pointerEvents = 'none';
+            }
+        }
+
+        // --- 正常切換頁面功能 ---
+        function goToPage2() {
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function goToPage3() {
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function goToPage4(choice) {
+            const finalMessage = document.getElementById('finalMessage');
+            const finalHeart = document.getElementById('finalHeart');
+            
+            if (choice === 'hug') {
+                finalMessage.innerText = '過來抱我';
+                finalHeart.innerText = '🥰✨❤️';
+            } else if (choice === 'sex') {
+                finalMessage.innerText = '我脫好了，過來吃';
+                finalHeart.innerText = '😳🔥🔞';
+            }
+            
+            document.getElementById('page3').classList.add('hidden');
+            document.getElementById('page4').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
